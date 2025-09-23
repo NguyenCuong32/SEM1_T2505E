@@ -114,5 +114,24 @@ select * from StudentSubject
 -- Họ tên		Tên môn học		Tín chỉ
 
 
+select 
+		C.Fullname,
+		B.SubjectName,
+		B.Credit
+		from dbo.StudentSubject A 
+		join dbo.SubjectTable B ON A.SubjectCode = B.SubjectCode
+		join dbo.[User] C ON A.Username = C.Username
+ 
 -- Lấy lên danh sách môn học của sinh viên namnt
 -- Họ tên		Tên môn học		Tín chỉ
+
+
+select 
+		C.Fullname,
+		B.SubjectName,
+		B.Credit
+		from dbo.StudentSubject A 
+		join dbo.SubjectTable B ON A.SubjectCode = B.SubjectCode
+		join dbo.[User] C ON A.Username = C.Username
+			where A.Username = 'namnt'
+
