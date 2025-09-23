@@ -91,3 +91,28 @@ create table Grade(
 	Factor float,
 	primary key (GradeCode)
 )
+
+-- Thêm dữ liệu
+insert into SubjectTable(SubjectCode,SubjectName,Credit) values (N'Java',N'Java language programing',3 )
+insert into SubjectTable(SubjectCode,SubjectName,Credit) values (N'PyT',N'Python language programing',5 )
+insert into SubjectTable(SubjectCode,SubjectName,Credit) values (N'Dart',N'Dart language programing',2 )
+
+select * from SubjectTable
+select * from [User]
+
+insert into StudentSubject(SubjectCode,Username) values('Java','hoatq')
+insert into StudentSubject(SubjectCode,Username) values('PyT','hoatq')
+insert into StudentSubject(SubjectCode,Username) values('Dart','hoatq')
+
+insert into StudentSubject(SubjectCode,Username) values('Java','namnt')
+insert into StudentSubject(SubjectCode,Username) values('PyT','namnt')
+insert into StudentSubject(SubjectCode,Username) values('Dart','namnt')
+
+select * from StudentSubject 
+
+-- Lấy lên danh sách tất cả sinh viên học các môn học
+-- Họ tên		Tên môn học		Tín chỉ
+
+
+-- Lấy lên danh sách môn học của sinh viên namnt
+-- Họ tên		Tên môn học		Tín chỉ
