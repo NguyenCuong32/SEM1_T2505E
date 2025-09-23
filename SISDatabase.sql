@@ -121,6 +121,30 @@ select
 		from dbo.StudentSubject A 
 		join dbo.SubjectTable B ON A.SubjectCode = B.SubjectCode
 		join dbo.[User] C ON A.Username = C.Username
+		Go
+
+		-- Tạo thủ tục
+	CREATE PROCEDURE GetAllStudentSubject
+	AS
+	BEGIN
+		-- SET NOCOUNT ON added to prevent extra result sets from
+		-- interfering with SELECT statements.
+		SET NOCOUNT ON;
+
+		select 
+			C.Fullname,
+			B.SubjectName,
+			B.Credit
+			from dbo.StudentSubject A 
+			join dbo.SubjectTable B ON A.SubjectCode = B.SubjectCode
+			join dbo.[User] C ON A.Username = C.Username
+
+
+	END
+	GO
+
+	-- Gọi thủ tục
+	EXEC GetAllStudentSubject
  
 -- Lấy lên danh sách môn học của sinh viên namnt
 -- Họ tên		Tên môn học		Tín chỉ
@@ -135,3 +159,30 @@ select
 		join dbo.[User] C ON A.Username = C.Username
 			where A.Username = 'namnt'
 
+
+			select * from dbo.Grade
+
+create table StudentGrade(
+	Username nvarchar(30),
+	SubjectCode varchar(5),
+	GradeCode varchar(10),
+	Score float
+	primary key (Username,SubjectCode,GradeCode)
+	foreign key (Username) references dbo.[User](Username),
+	foreign key (SubjectCode) references dbo.[SubjectTable](SubjectCode),
+	foreign key (GradeCode) references dbo.[Grade](GradeCode)
+)
+
+insert into dbo.Grade(GradeCode,GradeName,Factor) values ('ASM','Assignement',0.3)
+insert into dbo.Grade(GradeCode,GradeName,Factor) values ('Practice','Practice',0.4)
+insert into dbo.Grade(GradeCode,GradeName,Factor) values ('Theory','Theory',0.3)
+
+insert into dbo.StudentGrade(Username,SubjectCode,GradeCode,Score) values ('hoatq','Java','ASM',9)
+insert into dbo.StudentGrade(Username,SubjectCode,GradeCode,Score) values ('hoatq','Java','Practice',7)
+insert into dbo.StudentGrade(Username,SubjectCode,GradeCode,Score) values ('hoatq','Java','Theory',10)
+insert into dbo.StudentGrade(Username,SubjectCode,GradeCode,Score) values ('hoatq','Dart','ASM',6)
+insert into dbo.StudentGrade(Username,SubjectCode,GradeCode,Score) values ('hoatq','Dart','Practice',8)
+insert into dbo.StudentGrade(Username,SubjectCode,GradeCode,Score) values ('hoatq','Dart','Theory',7)
+
+
+select * from dbo.StudentGrade where Username ='hoatq' and SubjectCode ='Java'
